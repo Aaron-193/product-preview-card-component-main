@@ -14,7 +14,7 @@ $font-secondary: "Fraunces", serif;
 // 700
 body {
     font-family: $font-primary;
-    font-size: $font-size;
+    font-size: clamp($font-size, $font-size + 0.5vw, 1.3rem);
     display: grid;
     place-items: center;
     background-color: $neutral-cream;
@@ -30,7 +30,7 @@ main {
     background-color: $neutral-white;
     max-width: 37.5rem;
     width: 90%;
-    border-radius: 10px;
+    border-radius: .8rem;
     overflow: hidden; 
 
     display: grid;
@@ -39,7 +39,7 @@ main {
         'image'
         'content';
 
-    @media (min-width: 600px) {
+    @media (min-width: 43rem) {
         width: 100%;
         grid-template-columns: 1fr 1fr;
         grid-template-areas: 
@@ -63,7 +63,7 @@ main {
     }
     .item-category {
         text-transform: uppercase;
-        letter-spacing: 5px;
+        letter-spacing: .3rem;
         color: $neutral-grey;
         font-size: clamp(0.75rem, 0.75rem + 0.5vw, 0.875rem);
         font-weight: 500;
@@ -85,10 +85,10 @@ main {
     .price-container { 
     display: flex;
     align-items: center;
-    margin-top: 1rem;
+    margin-block-start: 1rem;
 
     
-    @media (min-width: 600px) {
+    @media (min-width: 43rem) {
       justify-content: center;  
       width: 100%;
     }
@@ -105,11 +105,11 @@ main {
         color: $neutral-grey;
         font-size: clamp(0.875rem, 0.875rem + 0.5vw, 1rem);
         text-decoration: line-through;
-        margin-left: 1rem;
+        margin-inline-start: 1rem;
     }
 }
     .call-to-action-btn-container{
-        margin-top: 1rem;
+        margin-block-start: 1rem;
         display: grid;
         place-items: center;
     }
@@ -123,9 +123,9 @@ main {
         font-size: clamp(0.875rem, 0.875rem + 0.5vw, 1rem);
         font-weight: 700;
         
-        letter-spacing: 2px;
+        letter-spacing: .1rem;
         cursor: pointer;
-        margin-top: 1.5rem;
+        margin-block-start: 1.5rem;
 
         display: flex;
         align-items: center;
@@ -142,7 +142,7 @@ main {
         }
         &:focus-visible {
             outline: 3px solid $primary-green;
-    outline-offset: 4px;
+    outline-offset: 0.3rem;
         }
         &:active {
             transform: scale(0.98);
@@ -152,4 +152,14 @@ main {
         height: 1.125rem;
     }
     }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

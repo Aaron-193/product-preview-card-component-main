@@ -1,6 +1,6 @@
 body {
   font-family: "Montserrat", sans-serif;
-  font-size: 14px;
+  font-size: clamp(14px, 14px + 0.5vw, 1.3rem);
   display: grid;
   place-items: center;
   background-color: hsl(30, 38%, 92%);
@@ -18,13 +18,13 @@ main {
   background-color: hsl(0, 0%, 100%);
   max-width: 37.5rem;
   width: 90%;
-  border-radius: 10px;
+  border-radius: 0.8rem;
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
   grid-template-areas: "image" "content";
 }
-@media (min-width: 600px) {
+@media (min-width: 43rem) {
   .perfume-card {
     width: 100%;
     grid-template-columns: 1fr 1fr;
@@ -47,7 +47,7 @@ main {
 }
 .perfume-card .item-category {
   text-transform: uppercase;
-  letter-spacing: 5px;
+  letter-spacing: 0.3rem;
   color: hsl(228, 12%, 48%);
   font-size: clamp(0.75rem, 0.75rem + 0.5vw, 0.875rem);
   font-weight: 500;
@@ -69,9 +69,9 @@ main {
 .perfume-card .price-container {
   display: flex;
   align-items: center;
-  margin-top: 1rem;
+  margin-block-start: 1rem;
 }
-@media (min-width: 600px) {
+@media (min-width: 43rem) {
   .perfume-card .price-container {
     justify-content: center;
     width: 100%;
@@ -87,10 +87,10 @@ main {
   color: hsl(228, 12%, 48%);
   font-size: clamp(0.875rem, 0.875rem + 0.5vw, 1rem);
   text-decoration: line-through;
-  margin-left: 1rem;
+  margin-inline-start: 1rem;
 }
 .perfume-card .call-to-action-btn-container {
-  margin-top: 1rem;
+  margin-block-start: 1rem;
   display: grid;
   place-items: center;
 }
@@ -103,9 +103,9 @@ main {
   padding: 1rem 2rem;
   font-size: clamp(0.875rem, 0.875rem + 0.5vw, 1rem);
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 0.1rem;
   cursor: pointer;
-  margin-top: 1.5rem;
+  margin-block-start: 1.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,7 +121,7 @@ main {
 }
 .perfume-card .call-to-action-cart-btn:focus-visible {
   outline: 3px solid hsl(158, 36%, 27%);
-  outline-offset: 4px;
+  outline-offset: 0.3rem;
 }
 .perfume-card .call-to-action-cart-btn:active {
   transform: scale(0.98);
@@ -129,6 +129,17 @@ main {
 .perfume-card .call-to-action-cart-btn img {
   width: 1.125rem;
   height: 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /*# sourceMappingURL=styles.css.map */
