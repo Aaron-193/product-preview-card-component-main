@@ -1,10 +1,11 @@
 body {
   font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
   font-size: clamp(14px, 14px + 0.5vw, 1.3rem);
   display: grid;
   place-items: center;
   background-color: hsl(30, 38%, 92%);
-  height: 100vh;
+  min-height: 100vh;
   margin: 0;
 }
 
@@ -16,6 +17,7 @@ main {
 
 .perfume-card {
   background-color: hsl(0, 0%, 100%);
+  font-optical-sizing: auto;
   max-width: 37.5rem;
   width: 90%;
   border-radius: 0.8rem;
@@ -70,12 +72,6 @@ main {
   display: flex;
   align-items: center;
   margin-block-start: 1rem;
-}
-@media (min-width: 43rem) {
-  .perfume-card .price-container {
-    justify-content: center;
-    width: 100%;
-  }
 }
 .perfume-card .price-container .discounted-price {
   color: hsl(158, 36%, 27%);
@@ -132,13 +128,17 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+  .call-to-action-cart-btn:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .call-to-action-cart-btn {
+    border: 2px solid ButtonText;
   }
 }
 

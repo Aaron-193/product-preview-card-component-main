@@ -14,12 +14,13 @@ $font-secondary: "Fraunces", serif;
 // 700
 body {
     font-family: $font-primary;
-    font-size: clamp($font-size, $font-size + 0.5vw, 1.3rem);
+    font-optical-sizing: auto;
+    font-size: clamp($font-size, calc($font-size + 0.5vw), 1.3rem);
     display: grid;
     place-items: center;
     background-color: $neutral-cream;
-     height: 100vh;
-     margin: 0;
+    min-height: 100vh;
+    margin: 0;
 }
 main {
     width: 100%;
@@ -28,6 +29,7 @@ main {
 }
 .perfume-card {
     background-color: $neutral-white;
+    font-optical-sizing: auto;
     max-width: 37.5rem;
     width: 90%;
     border-radius: .8rem;
@@ -86,13 +88,6 @@ main {
     display: flex;
     align-items: center;
     margin-block-start: 1rem;
-
-    
-    @media (min-width: 43rem) {
-      justify-content: center;  
-      width: 100%;
-    }
-
     
     .discounted-price {
         color: $primary-green;
@@ -150,16 +145,22 @@ main {
     img {
         width: 1.125rem; 
         height: 1.125rem;
+
     }
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+  .call-to-action-cart-btn:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .call-to-action-cart-btn {
+    border: 2px solid ButtonText; 
   }
 }
